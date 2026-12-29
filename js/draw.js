@@ -90,6 +90,9 @@ function draw(){
   const r=readyHit?24+Math.sin(animT*20)*3:24;
   g.beginPath();g.arc(X0,GY-SWEET,r,0,7);g.stroke();
   if(readyHit){dot(X0,GY-SWEET,6,'#ffe14d88')}
+ }else if(st==='ready'&&!tutDone){
+  g.strokeStyle='#ffc53daa';g.lineWidth=3;
+  g.beginPath();g.arc(X0,GY-h,18+Math.sin(animT*8)*4,0,7);g.stroke();
  }
  g.translate(gx,GY-h);g.rotate(rot);
  line([[-11,0],[11,0]],'#3b2414',9);line([[-9,0],[9,0]],lastCrit?'#ffe14d':'#f0b35e',5);

@@ -5,8 +5,8 @@ $('mute').onclick=e=>{
  syncMuteBtn();
  if(!muted)beep(600,820,.08);
 };
-$('exit').onclick=()=>$('ask').hidden=false;
-$('no').onclick=()=>$('ask').hidden=true;
+$('exit').onclick=()=>{$('ask').hidden=false;$('tut').hidden=true};
+$('no').onclick=()=>{$('ask').hidden=true;updateTut()};
 $('yes').onclick=()=>{
  leave();mode='menu';st='watch';R=[[],[]];p=0;gx=X0;h=6;cam=rot=0;msg='';zones=[];wind=0;
  $('ask').hidden=true;$('exit').hidden=true;

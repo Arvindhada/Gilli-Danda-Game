@@ -17,7 +17,7 @@ function makeZones(){
 function home(t,m){
  title.textContent=t;info.textContent=m;info.hidden=!m;
  resultBox.hidden=true;main.hidden=false;bNext.hidden=true;bRetry.hidden=true;
- online.hidden=true;levels.hidden=true;pad.hidden=true;dir=0;menu.style.display='flex';
+ online.hidden=true;levels.hidden=true;pad.hidden=true;$('tut').hidden=true;dir=0;menu.style.display='flex';
 }
 const fielding=()=>mode==='online'&&p!==me;
 function reset(){

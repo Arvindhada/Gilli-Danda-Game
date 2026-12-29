@@ -29,8 +29,20 @@ function beep(f,to,d,type='sine',v=.2,at=0){
  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),a=ac.createGain(),s=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(to,s+d);a.gain.setValueAtTime(v,s);a.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(a).connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}
 }
 function burst(x,y,col,n=14){for(let i=0;i<n;i++)fxs.push({x,y,vx:Math.random()*220-110,vy:-Math.random()*200-20,t:.55+Math.random()*.2,col})}
+function updateTut(){
+ const el=$('tut');if(!el)return;
+ if(tutDone||mode==='menu'||!$('ask').hidden||st==='watch'||st==='result'){el.hidden=true;return}
+ el.hidden=false;
+ if(st==='ready')el.innerHTML='<b>STEP 1 / 3 · UCHHALO</b>Gilli ko hawa mein uchhalne ke liye kahin bhi TAP (ya Space) karo 👆';
+ else if(st==='up'&&vy>=0)el.innerHTML='<b>STEP 2 / 3 · INTEZAAR</b>Ruko! Gilli ko upar se neeche aane do ⏳';
+ else if(st==='up'&&vy<0)el.innerHTML='<b>STEP 3 / 3 · AB MAARO!</b>Green ghere mein aate hi turant TAP karo 🏏';
+ else if(st==='fly'||st==='roll')el.innerHTML='<b>BADHIYA!</b>Fielder se bache toh jitne dande door, utne points 🎯';
+ else el.hidden=true;
+}
 function end(text,pts){
  msg=text;R[p].push(pts);st='result';wait=1.8;
+ if(!tutDone){tutDone=true;try{localStorage.setItem('gilliTutDone','1')}catch(e){}}
+ updateTut();
  if(pts>0&&pts>bestShot&&mode!=='online'){
   bestShot=pts;try{localStorage.setItem('gilliBest',bestShot)}catch(e){}
  }

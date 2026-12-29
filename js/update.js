@@ -1,5 +1,6 @@
 function update(t){
  animT+=t;
+ updateTut();
  swing=Math.max(0,swing-t);
  shake=Math.max(0,shake-t*28);
  for(const cl of clouds){cl.x+=cl.sp*t;if(cl.x>1400)cl.x=-160}
