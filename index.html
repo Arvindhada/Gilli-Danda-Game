@@ -12,6 +12,7 @@
 </head>
 <body>
 <canvas id="c" aria-label="Gilli danda maidan. Tap ya Space dabao."></canvas>
+<button id="mute" aria-label="Sound on/off" title="Sound">🔊</button>
 <button id="exit" hidden>Exit</button>
 <div id="ask" role="dialog" aria-label="Exit confirm" hidden>
 <p>Game se bahar jaana hai? Is match ka score chala jayega.</p>
@@ -21,8 +22,16 @@
 <div id="menu"><div class="card">
 <h1 id="title">Gilli Danda</h1>
 <p id="info">Gaon wala khel. Tap se uchhalo, dobara tap se maaro.</p>
+<div id="resultBox" hidden>
+ <div id="resBadge" class="res-badge"></div>
+ <div id="resStars" class="res-stars"></div>
+ <div id="resScore" class="res-score"></div>
+ <div id="resTurns" class="res-turns"></div>
+ <div id="resStats" class="res-stats"></div>
+</div>
 <div id="main">
 <button id="bNext" hidden></button>
+<button id="bRetry" hidden></button>
 <button id="bSolo">🏏 Solo Challenge</button>
 <button id="bLocal">🤝 Dost se Takkar (1 phone)</button>
 <button id="bTwo">🌐 Online Muqabla (2 phone)</button>

@@ -1,10 +1,19 @@
 const play=n=>{leave();lv=n;begin('solo')};
 bNext.onclick=()=>play(nextLv);
+bRetry.onclick=()=>play(lv);
 bMapBack.onclick=()=>home('Gilli Danda','Khel chuno.');
 bSolo.onclick=()=>{
- bNext.hidden=true;
- main.hidden=true;levels.hidden=false;title.textContent='Levels';info.textContent=`${level-1} level paar kiye`;grid.textContent='';
- for(let n=1;n<=Math.ceil((level+3)/3)*3;n++){const b=document.createElement('button');b.textContent=(n<level?'✅ ':n>level?'🔒 ':'▶ ')+n;b.disabled=n>level;b.onclick=()=>play(n);grid.append(b)}
+ bNext.hidden=true;bRetry.hidden=true;resultBox.hidden=true;info.hidden=false;
+ main.hidden=true;levels.hidden=false;title.textContent='Levels';
+ info.textContent=`${level-1} level paar · Best Shot: ${bestShot} dande`;
+ grid.textContent='';
+ for(let n=1;n<=Math.ceil((level+3)/3)*3;n++){
+  const b=document.createElement('button');
+  const st=starsMap[n]||0;
+  const starTxt=n<level?('⭐'.repeat(st)+'☆'.repeat(3-st)):n===level?'Khelo':'Locked';
+  b.innerHTML=`<span>${n<level?'✅ ':n>level?'🔒 ':'▶ '}${n}</span><span class="lv-stars">${starTxt}</span>`;
+  b.disabled=n>level;b.onclick=()=>play(n);grid.append(b);
+ }
 };
 bLocal.onclick=()=>{leave();begin('local')};
 async function connect(cd,role){
