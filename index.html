@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaon ka Gilli Danda</title>
+<meta property="og:title" content="Gaon ka Gilli Danda">
+<meta property="og:description" content="Gilli maaro, dande banao, level jeeto!">
+<meta name="claude:search" content="Gilli danda village game in Hinglish. Tap to flip and hit the gilli. Solo levels, two players on one phone, or two phones joined by a room code, with red and white team dress.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Gilli danda maidan. Tap ya Space dabao."></canvas>
+<button id="exit" hidden>Exit</button>
+<div id="ask" role="dialog" aria-label="Exit confirm" hidden>
+<p>Game se bahar jaana hai? Is match ka score chala jayega.</p>
+<button id="yes">Haan, match chhodo</button>
+<button id="no">Nahi, khelna hai!</button>
+</div>
+<div id="menu"><div class="card">
+<h1 id="title">Gilli Danda</h1>
+<p id="info">Gaon wala khel. Tap se uchhalo, dobara tap se maaro.</p>
+<div id="main">
+<button id="bNext" hidden></button>
+<button id="bSolo">🏏 Solo Challenge</button>
+<button id="bLocal">🤝 Dost se Takkar (1 phone)</button>
+<button id="bTwo">🌐 Online Muqabla (2 phone)</button>
+</div>
+<div id="levels" hidden><div id="grid"></div><button id="bMapBack" class="alt">← Wapas</button></div>
+<div id="online" hidden>
+<button id="bHost">Naya Match Banao</button>
+<p>ya dost ka code daalo</p>
+<input id="code" inputmode="numeric" maxlength="4" placeholder="4 ank ka code" aria-label="Room code">
+<button id="bJoin">Match Join Karo</button>
+<button id="bBack" class="alt">← Wapas</button>
+</div>
+</div></div>
+<div id="pad" hidden><button id="bL" aria-label="Fielder peeche">◀</button><button id="bR" aria-label="Fielder aage">▶</button></div>
+<script src="js/config.js"></script>
+<script src="js/match.js"></script>
+<script src="js/online.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/update.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
