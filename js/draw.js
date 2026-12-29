@@ -1,11 +1,11 @@
 function line(pts,col,w){g.strokeStyle=col;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}
 function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
 function man(x,t,run=0){
- const f=t===p?1:-1,skin='#a8683c',step=run?Math.sin(animT*18)*8:0;
+ const f=t===p?1:-1,skin='#a8683c',step=run?Math.sin(animT*22)*14:0;
  line([[x-12+step,GY-3],[x-3,GY-42]],'#f4ead2',11);line([[x+12-step,GY-3],[x+3,GY-42]],'#f4ead2',11);
  line([[x-14+step,GY-2],[x-6+step,GY-2]],'#3b2414',6);line([[x+8-step,GY-2],[x+16-step,GY-2]],'#3b2414',6);
  g.fillStyle=COL[t];g.strokeStyle='#3b2414';g.lineWidth=2;g.beginPath();g.moveTo(x-10,GY-88);g.lineTo(x+10,GY-88);g.lineTo(x+15,GY-36);g.lineTo(x-15,GY-36);g.closePath();g.fill();g.stroke();
- line([[x,GY-80],[x+f*12,GY-72]],skin,7);
+ line([[x,GY-80],[x+f*12-step*.5,GY-72]],skin,7);
  dot(x,GY-102,13,skin);dot(x+f*5,GY-104,2,'#201008');line([[x+f*2,GY-96],[x+f*11,GY-97]],'#201008',3);
  line([[x-f*9,GY-113],[x-f*19,GY-92]],COL[t],6);
  line([[x-10,GY-115],[x+10,GY-115]],'#3b2414',15);line([[x-10,GY-115],[x+10,GY-115]],COL[t],12);
@@ -47,22 +47,24 @@ function draw(){
  dot(vw-55,145,32,'#ffe57f');dot(vw-55,145,42,'#ffe57f33');
  // Clouds
  for(const cl of clouds){
-  const cx=cl.x-cam*.15;
-  g.fillStyle='#ffffffcc';
-  dot(cx,cl.y,18*cl.s,'#ffffffcc');dot(cx+18*cl.s,cl.y-6*cl.s,22*cl.s,'#ffffffcc');dot(cx+38*cl.s,cl.y,16*cl.s,'#ffffffcc');
+  const cx=((cl.x-cam*.15)%1800+1800)%1800-150;
+  dot(cx,cl.y+3,20*cl.s,'#d8eefc');dot(cx+22*cl.s,cl.y-5*cl.s,25*cl.s,'#d8eefc');dot(cx+44*cl.s,cl.y+3,18*cl.s,'#d8eefc');
+  dot(cx,cl.y,20*cl.s,'#ffffff');dot(cx+22*cl.s,cl.y-7*cl.s,25*cl.s,'#ffffff');dot(cx+44*cl.s,cl.y,18*cl.s,'#ffffff');
  }
  // Distant village huts & trees
  for(let i=0;i<9;i++){
   const x=i*260+90-cam*.4;
-  if(i%2===1){
-   g.fillStyle='#d9b382';g.fillRect(x-95,GY-44,54,44);
-   g.fillStyle='#a66232';g.beginPath();g.moveTo(x-104,GY-44);g.lineTo(x-68,GY-72);g.lineTo(x-32,GY-44);g.closePath();g.fill();
-   g.fillStyle='#4a2c17';g.fillRect(x-75,GY-24,14,24);
+  if(i%2===0){
+   g.fillStyle='#e6c38c';g.fillRect(x+48,GY-52,64,52);
+   g.fillStyle='#9c5728';g.beginPath();g.moveTo(x+38,GY-52);g.lineTo(x+80,GY-86);g.lineTo(x+122,GY-52);g.closePath();g.fill();
+   g.fillStyle='#4a2c17';g.fillRect(x+72,GY-28,16,28);
+   g.fillStyle='#fff3d6';g.fillRect(x+55,GY-42,12,12);
   }
   line([[x,GY],[x,GY-70]],'#6b4226',14);dot(x,GY-95,42,'#3f7d3a');dot(x+30,GY-75,28,'#4e9145');
  }
  // Ground + grass strip
- g.fillStyle='#6aa84f';g.fillRect(0,GY-6,vw,10);
+ g.fillStyle='#55993b';g.fillRect(0,GY-12,vw,16);
+ g.fillStyle='#73b856';g.fillRect(0,GY-12,vw,6);
  g.fillStyle='#c8894a';g.fillRect(0,GY+4,vw,800);
  g.translate(-cam,0);
  g.fillStyle='#fff3d6';g.font="500 13px 'Baloo 2',sans-serif";g.textAlign='center';
@@ -77,8 +79,8 @@ function draw(){
 
  // Flight trail
  for(const tr of trail){
-  const alpha=Math.max(0,tr.t/.32);
-  dot(tr.x,tr.y,lastCrit?6*alpha:4*alpha,lastCrit?`rgba(255,140,40,${alpha*.65})`:`rgba(255,243,214,${alpha*.55})`);
+  const alpha=Math.max(0,tr.t/.55);
+  dot(tr.x,tr.y,lastCrit?8*alpha:6*alpha,lastCrit?`rgba(255,130,30,${alpha*.8})`:`rgba(255,248,214,${alpha*.75})`);
  }
  for(const q of fxs){if(q.txt){g.font="800 28px 'Baloo 2',sans-serif";g.fillStyle='#3b2414';g.fillText(q.txt,q.x,q.y)}else dot(q.x,q.y,3.5,q.col)}
 

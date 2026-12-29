@@ -3,7 +3,7 @@ function update(t){
  updateTut();
  swing=Math.max(0,swing-t);
  shake=Math.max(0,shake-t*28);
- for(const cl of clouds){cl.x+=cl.sp*t;if(cl.x>1400)cl.x=-160}
+ for(const cl of clouds){cl.x+=cl.sp*t;if(cl.x>1800)cl.x=-200}
  for(const q of fxs){q.t-=t;q.x+=q.vx*t;q.y+=q.vy*t;if(!q.txt)q.vy+=500*t}
  fxs=fxs.filter(q=>q.t>0);
  for(const tr of trail)tr.t-=t;
@@ -33,7 +33,7 @@ function update(t){
    vy-=G*t;
    vx+=wind*t;
    h+=vy*t;gx+=vx*t;rot+=t*18;
-   trail.push({x:gx,y:GY-h,t:.32});
+   trail.push({x:gx,y:GY-h,t:.55});
    const sp=mode==='solo'?95+11*Math.min(lv,10):125;
    if(mode!=='online'){
     const land=gx+vx*(vy+Math.sqrt(Math.max(0,vy*vy+2*G*Math.max(h,0))))/G;
